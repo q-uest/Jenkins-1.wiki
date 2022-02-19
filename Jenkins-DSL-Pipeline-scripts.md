@@ -1,6 +1,6 @@
 Example 1:
 
-This example demonstrates how to list out environments 
+This example demonstrates how to list out Nexus repositories and their Docker images that are available  while running the pipeline job in Jenkins. The job has to fetch those list of Nexus repos and based on the value chose in the pipeline job, it has to list out the available images.
 
 
 ```
