@@ -1,4 +1,6 @@
-Example !:
+Example 1:
+
+This example demonstrates how to list out environments 
 
 
 ```
@@ -12,9 +14,16 @@ def proc ='/opt/repo.sh'.execute()
 ############
 proc.waitFor()       
 
+
+# Store output,exitcode & error text
+###############
 def output = proc.in.text
 def exitcode= proc.exitValue()
 def error = proc.err.text
+
+
+# Print if there is any error and return exitcode only, else the tokenized output to display in Jenkins 
+#####################
 
 if (error) {
     println "Std Err: ${error}"
