@@ -67,13 +67,13 @@ return output.tokenize()
 The image.sh looks like below:
 
 ```
-count=(curl -s http://<Nexus URL>/service/rest/v1/search?repository=${1} |jq '.[] | jq '.items[].name' | wc -l)
+count=(curl -s -u <nexus_id:password> http://<Nexus URL>/service/rest/v1/search?repository=${1} |jq '.[] | jq '.items[].name' | wc -l)
 
 if [ $count -eq 0 ]
 then
   echo "No-Images"
 else
- curl -s curl -s http://<Nexus URL>/service/rest/v1/search?repository=${1} |jq '.[] | jq '.items[].name'| sed 's/"//g' 
+ curl -s -u <nexus_id:password> http://<Nexus URL>/service/rest/v1/search?repository=${1} |jq '.[] | jq '.items[].name'| sed 's/"//g' 
 fi
 
  
